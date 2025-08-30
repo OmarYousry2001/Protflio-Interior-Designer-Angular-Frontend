@@ -1,0 +1,41 @@
+ <section id="services" class="services section-padding">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">My <span class="text-gradient">Services</span></h2>
+          <p class="section-description">
+            Comprehensive interior design solutions tailored to your unique needs and lifestyle.
+          </p>
+        </div>
+        
+        <div class="services-grid">
+          <div *ngFor="let service of services; let i = index" 
+               class="service-card slide-up"
+               [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="service-header">
+              <div class="service-icon" [innerHTML]="service.icon"></div>
+              <h3>{{ service.title }}</h3>
+            </div>
+            <div class="service-content">
+              <p class="service-description">{{ service.description }}</p>
+              <ul class="service-features">
+                <li *ngFor="let feature of service.features">{{ feature }}</li>
+              </ul>
+
+            </div>
+          </div>
+        </div>
+        
+        <div class="process-section">
+          <h3>My Design Process</h3>
+          <div class="process-steps">
+            <div class="process-step" *ngFor="let step of processSteps; let i = index">
+              <div class="step-number">{{ i + 1 }}</div>
+              <div class="step-content">
+                <h4>{{ step.title }}</h4>
+                <p>{{ step.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,66 @@
+
+<div class="my-special-component">
+<div class="d-flex justify-content-between  mb-2">
+  <button class="btn btn-primary "  [routerLink]="['/admin']">go to Dashboard</button>
+<button class="btn btn-primary "  [routerLink]="['/admin/addProject']">Add</button>
+
+
+</div>
+
+<table class="table table-light table-striped table-hover">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Client Name</th>
+      <th scope="col">Year</th>
+      <th scope="col">Location</th>
+      <th scope="col">images</th>
+      <th scope="col">category Name</th>
+      <th scope="col">Actions</th>
+
+
+    </tr>
+  </thead>
+  <tbody>
+    @if(projects)
+    {
+        @for (item of projects; track $index) {
+            <tr>
+                <th>{{$index + 1}}</th>
+                <td>{{item.title}}</td>
+                <td>{{item.clientName}}</td>
+                <td>{{item.year}}</td>
+                <td>{{item.location}}</td>
+                <td><img [src]="urlImages+item.images[0].imgName" width="50px"></td>
+                <td>{{item.categoryName}}</td>
+
+                
+
+                
+                <td>  <div class="btn-group" role="group">
+                  <a [routerLink]="['/admin/addProject' ,item.id]" class="btn btn-sm btn-primary me-2">    <i class="fas fa-edit"></i> Update</a>
+                <button (click)="deleteCategory(item.id)" class="btn btn-sm btn-danger me-2">    <i class="fas fa-trash"></i> Delete</button>   </div></td>
+
+            </tr>
+        }
+
+    }
+    @else
+    {
+      <tr>
+        <td colspan="3">No projects available.</td>
+      </tr>
+    }
+ 
+ 
+  
+  </tbody>
+</table>
+
+
+
+
+
+
+</div>

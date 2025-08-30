@@ -1,0 +1,44 @@
+<div class="my-special-component">
+    <div class="container mt-4">
+        <h2 class="mb-3">{{isUpdate ?'Update':'Add'}}  Slider</h2>
+
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+
+            <!-- Order -->
+            <div class="mb-3">
+                <label class="form-label">Order</label>
+                <input type="number" class="form-control" formControlName="order"
+                    [class.is-valid]="_order?.valid && _order?.touched"
+                    [class.is-invalid]="_order?.invalid && _order?.touched" />
+
+                <div class="text-danger" *ngIf="_order?.touched && _order?.invalid">
+                    <small *ngIf="_order?.hasError('required')">order is required</small>
+                    <small *ngIf="_order?.hasError('min')">Minimum 1 Numbers</small>
+                    <small *ngIf="_order?.hasError('max')">Maximum 20 Numbers</small>
+                </div>
+            </div>
+
+
+  <!-- Image -->
+                <div class="mb-3">
+                    <label>Image</label>
+                    <div *ngIf="imgPreviewUrl" class="mt-2">
+                        <img [src]="imgPreviewUrl" alt="Logo Preview" class="img-thumbnail" style="max-height:150px" />
+                    </div>
+                    <input type="file" class="form-control" (change)="onFileSelected($event, 'img')" />
+
+                </div>
+
+
+
+
+
+
+           
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary" [disabled]="formGroup.invalid">Save</button>
+            <button type="button" class="btn btn-primary " (click)="goBack()">go Back</button>
+        </form>
+    </div>
+</div>

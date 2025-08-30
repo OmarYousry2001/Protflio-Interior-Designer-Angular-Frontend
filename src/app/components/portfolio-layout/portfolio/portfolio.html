@@ -1,0 +1,131 @@
+    <section id="portfolio" class="portfolio section-padding">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge slide-up">
+            <span>Featured Work</span>
+          </div>
+          <h2 class="section-title heading-1 fade-in">
+            My <span class="text-gradient">Portfolio</span>
+          </h2>
+          <p class="section-description body-medium slide-up">
+            Discover a collection of thoughtfully designed spaces that blend
+            luxury, functionality, and personal style.
+          </p>
+        </div>
+
+        <div class="filter-tabs">
+          <button
+            class="filter-tab btn"
+            [class.active]="activeFilter === 'all'"
+            (click)="setFilter('all')"
+          >
+            All Projects
+          </button>
+
+          @for (item of categories; track $index) {
+                <button
+            class="filter-tab btn"
+            [class.active]="activeFilter === item.name"
+           (click)="setFilter(item.id, item.id)"
+          >
+          {{item.name}}
+          </button>
+
+          }
+
+        
+        </div>
+
+        <div class="portfolio-grid">
+          <div
+            *ngFor="let item of projects; let i = index"
+            class="portfolio-item card slide-up"
+            [style.animation-delay]="i * 0.1 + 's'"
+            (click)="openLightbox(item)"
+          >
+            <div class="portfolio-image">
+              <img [src]="urlImages+item.images[0].imgName" [alt]="item.title" />
+              <div class="portfolio-overlay">
+                <div class="portfolio-info">
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.categoryName }} • {{ item.year }}</p>
+                  <div class="view-project btn btn-ghost">
+                    <span>View Project</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+<div class="portfolio-actions tabs-container">
+  <div class="tab-placeholder">
+    <i class="fas fa-paint-roller"></i>
+    <span>Design Tool</span>
+  </div>
+
+  <div class="tab-placeholder-subtle">
+    <i class="fas fa-lightbulb"></i>
+    <span>Creative Idea</span>
+  </div>
+
+  <div class="tab-placeholder">
+    <i class="fas fa-ruler-combined"></i>
+    <span>Precision</span>
+  </div>
+</div>
+
+
+      <!-- Lightbox Modal -->
+      <div
+        class="lightbox-modal"
+        [class.active]="lightboxActive"
+        (click)="closeLightbox()"
+      >
+        <div
+          class="lightbox-content"
+          (click)="$event.stopPropagation()"
+          *ngIf="selectedItem"
+        >
+          <button class="close-btn" (click)="closeLightbox()">×</button>
+
+          <button class="nav-btn left" (click)="prevImage()">&#10094;</button>
+
+          <div class="lightbox-image">
+            <img
+              [src]="urlImages+selectedItem.images[currentImageIndex].imgName"
+              [alt]="selectedItem.title"
+            />
+          </div>
+
+          <button class="nav-btn right" (click)="nextImage()">&#10095;</button>
+
+          <div class="lightbox-info">
+            <h3>{{ selectedItem.title }}</h3>
+            <p class="project-meta">
+              {{ selectedItem.categoryName }} • {{ selectedItem.location }} •
+              {{ selectedItem.year }}
+            </p>
+            <p class="project-description">{{ selectedItem.description }}</p>
+            <p class="project-client">
+              <strong>Client:</strong> {{ selectedItem.clientName }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+</div>
+    
+    </section>

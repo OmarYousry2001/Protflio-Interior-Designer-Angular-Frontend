@@ -1,0 +1,153 @@
+<div class="my-special-component">
+<div class="container mt-4">
+  <h2 class="mb-3"> {{isUpdate ?'Update':'Add'}} Project</h2>
+
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+
+    <!-- title -->
+    <div class="mb-3">
+      <label class="form-label">title</label>
+      <input type="text" class="form-control" formControlName="title"
+             [class.is-valid]="_title?.valid && _title?.touched"
+             [class.is-invalid]="_title?.invalid && _title?.touched" />
+
+      <div class="text-danger" *ngIf="_title?.touched && _title?.invalid">
+        <small *ngIf="_title?.hasError('required')">Location is required</small>
+        <small *ngIf="_title?.hasError('minlength')">Minimum 2 characters</small>
+        <small *ngIf="_title?.hasError('maxlength')">Maximum 100 characters</small>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input type="text" class="form-control" formControlName="location"
+             [class.is-valid]="_Location?.valid && _Location?.touched"
+             [class.is-invalid]="_Location?.invalid && _Location?.touched" />
+
+      <div class="text-danger" *ngIf="_Location?.touched && _Location?.invalid">
+        <small *ngIf="_Location?.hasError('required')">Location is required</small>
+        <small *ngIf="_title?.hasError('minlength')">Location 2 characters</small>
+        <small *ngIf="_title?.hasError('maxlength')">Location 100 characters</small>
+      </div>
+    </div>
+
+    <!-- Client Name -->
+    <div class="mb-3">
+      <label class="form-label">Client Name</label>
+      <input type="text" class="form-control" formControlName="clientName"
+             [class.is-valid]="_clientName?.valid && _clientName?.touched"
+             [class.is-invalid]="_clientName?.invalid && _clientName?.touched" />
+
+      <div class="text-danger" *ngIf="_clientName?.touched && _clientName?.invalid">
+        <small *ngIf="_clientName?.hasError('required')">Client Name is required</small>
+        <small *ngIf="_title?.hasError('minlength')">Minimum 2 characters</small>
+        <small *ngIf="_title?.hasError('maxlength')">Maximum 100 characters</small>
+      </div>
+    </div>
+
+    <!-- Year -->
+    <div class="mb-3">
+      <label class="form-label">Year</label>
+      <input type="number" class="form-control" formControlName="year"
+             [class.is-valid]="_year?.valid && _year?.touched"
+             [class.is-invalid]="_year?.invalid && _year?.touched" />
+
+      <div class="text-danger" *ngIf="_year?.touched && _year?.invalid">
+  <small *ngIf="_year?.hasError('required')">Year is required</small>
+  <small *ngIf="_year?.hasError('min')">Minimum 2 Numbers</small>
+  <small *ngIf="_year?.hasError('max')">Year cannot be later than {{ currentYear }}</small>
+</div>
+      
+
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea rows="3" class="form-control" formControlName="description"
+                [class.is-valid]="_description?.valid && _description?.touched"
+                [class.is-invalid]="_description?.invalid && _description?.touched"></textarea>
+
+      <div class="text-danger" *ngIf="_description?.touched && _description?.invalid">
+        <small *ngIf="_description?.hasError('required')">Description Me is required</small>
+        <small *ngIf="_description?.hasError('minlength')">Description 10 characters</small>
+        <small *ngIf="_description?.hasError('maxlength')">Description 1000 characters</small>
+      </div>
+    </div>
+
+    <!-- Category -->
+<div class="mb-3">
+  <label class="form-label">Category</label>
+  <select class="form-select" formControlName="categoryId"
+          [class.is-valid]="_categoryId?.valid && _categoryId?.touched"
+          [class.is-invalid]="_categoryId?.invalid && _categoryId?.touched">
+ 
+    <option value="">-- Select Category --</option>
+
+    <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+  </select>
+
+  <div class="text-danger" *ngIf="_categoryId?.touched && _categoryId?.invalid">
+    <small *ngIf="_categoryId?.hasError('required')">Category is required</small>
+  </div>
+</div>
+
+   
+   
+
+    <!-- Uploads -->
+    <div class="row">
+
+
+    <div class="mb-3">
+  <label class="form-label">Project Photos</label>
+  <input type="file" multiple class="form-control" (change)="onFileSelected($event)" />
+
+
+
+
+
+
+  <div class="mt-2 d-flex flex-wrap gap-2">
+  <div *ngFor="let img of ImagesPreviewUrl; let i = index" style="position: relative; text-align: center;">
+    
+
+    <img [src]="img.previewUrl" class="img-thumbnail"
+         style="width: 100px; height: 100px; object-fit: cover;">
+
+
+    <button type="button" class="remove-img-btn" (click)="removeImage(img)">
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+
+    <div class="form-check mt-1">
+      <input type="checkbox"
+             class="form-check-input"
+             [checked]="img.isCover"
+             (change)="setCover(i)">
+      <label class="form-check-label">Cover</label>
+    </div>
+  </div>
+</div>
+
+
+   
+
+</div>
+
+</div>
+
+
+
+
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary" [disabled]="formGroup.invalid || !_hasCover">Save</button>
+    <button type="button" class="btn btn-primary " (click)="goBack()">go Back</button>
+  </form>
+</div>
+</div>
+
+

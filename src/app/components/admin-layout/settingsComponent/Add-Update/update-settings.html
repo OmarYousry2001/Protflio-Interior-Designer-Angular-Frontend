@@ -1,0 +1,150 @@
+<div class="my-special-component">
+<div class="container mt-4">
+  <h2 class="mb-3">Update Settings</h2>
+
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+
+    <!-- Location -->
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input type="text" class="form-control" formControlName="location"
+             [class.is-valid]="_locationCtrl?.valid && _locationCtrl?.touched"
+             [class.is-invalid]="_locationCtrl?.invalid && _locationCtrl?.touched" />
+
+      <div class="text-danger" *ngIf="_locationCtrl?.touched && _locationCtrl?.invalid">
+        <small *ngIf="_locationCtrl?.hasError('required')">Location is required</small>
+        <small *ngIf="_locationCtrl?.hasError('minlength')">Minimum 2 characters</small>
+        <small *ngIf="_locationCtrl?.hasError('maxlength')">Maximum 100 characters</small>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input type="text" class="form-control" formControlName="phone"
+             [class.is-valid]="_phone?.valid && _phone?.touched"
+             [class.is-invalid]="_phone?.invalid && _phone?.touched" />
+
+      <div class="text-danger" *ngIf="_phone?.touched && _phone?.invalid">
+        <small *ngIf="_phone?.hasError('required')">Phone is required</small>
+        <small *ngIf="_phone?.hasError('pattern')">Phone must start with 0 and be 11 digits</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" formControlName="email"
+             [class.is-valid]="_email?.valid && _email?.touched"
+             [class.is-invalid]="_email?.invalid && _email?.touched" />
+
+      <div class="text-danger" *ngIf="_email?.touched && _email?.invalid">
+        <small *ngIf="_email?.hasError('required')">Email is required</small>
+        <small *ngIf="_email?.hasError('email')">Invalid email format</small>
+      </div>
+    </div>
+
+    <!-- Interior Link -->
+    <div class="mb-3">
+      <label class="form-label">Interior Link</label>
+      <input type="text" class="form-control" formControlName="interiorLink"
+             [class.is-valid]="_interiorLink?.valid && _interiorLink?.touched"
+             [class.is-invalid]="_interiorLink?.invalid && _interiorLink?.touched" />
+
+      <div class="text-danger" *ngIf="_interiorLink?.touched && _interiorLink?.invalid">
+        <small *ngIf="_interiorLink?.hasError('required')">Interior Link is required</small>
+      </div>
+    </div>
+
+    <!-- About Me -->
+    <div class="mb-3">
+      <label class="form-label">About Me</label>
+      <textarea rows="3" class="form-control" formControlName="aboutMe"
+                [class.is-valid]="_aboutMe?.valid && _aboutMe?.touched"
+                [class.is-invalid]="_aboutMe?.invalid && _aboutMe?.touched"></textarea>
+
+      <div class="text-danger" *ngIf="_aboutMe?.touched && _aboutMe?.invalid">
+        <small *ngIf="_aboutMe?.hasError('required')">About Me is required</small>
+        <small *ngIf="_aboutMe?.hasError('minlength')">Minimum 10 characters</small>
+        <small *ngIf="_aboutMe?.hasError('maxlength')">Maximum 1000 characters</small>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="mb-3">
+      <label class="form-label">Copyright Text</label>
+      <input type="text" class="form-control" formControlName="copyrightText"
+             [class.is-valid]="_copyrightText?.valid && _copyrightText?.touched"
+             [class.is-invalid]="_copyrightText?.invalid && _copyrightText?.touched" />
+
+      <div class="text-danger" *ngIf="_copyrightText?.touched && _copyrightText?.invalid">
+        <small *ngIf="_copyrightText?.hasError('required')">This field is required</small>
+         <small *ngIf="_copyrightText?.hasError('minlength')">Minimum 2 characters</small>
+        <small *ngIf="_copyrightText?.hasError('maxlength')">Maximum 100 characters</small>
+      </div>
+    </div>
+
+
+    <!-- Numbers -->
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label>Projects Completed</label>
+        <input type="number" class="form-control" formControlName="projectsCompleted"
+               [class.is-valid]="_projectsCompleted?.valid && _projectsCompleted?.touched"
+               [class.is-invalid]="_projectsCompleted?.invalid && _projectsCompleted?.touched" />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Years Experience</label>
+        <input type="number" class="form-control" formControlName="yearsExperience"
+               [class.is-valid]="_yearsExperience?.valid && _yearsExperience?.touched"
+               [class.is-invalid]="_yearsExperience?.invalid && _yearsExperience?.touched" />
+      </div>
+      <div class="col-md-4 mb-3">
+        <label>Happy Clients</label>
+        <input type="number" class="form-control" formControlName="happyClients"
+               [class.is-valid]="_happyClients?.valid && _happyClients?.touched"
+               [class.is-invalid]="_happyClients?.invalid && _happyClients?.touched" />
+      </div>
+    </div>
+
+    <!-- Uploads -->
+    <div class="row">
+      <!-- Logo -->
+      <div class="col-md-4 mb-3">
+        <label>Logo</label>
+          <div *ngIf="logoPreviewUrl" class="mt-2">
+          <img [src]="logoPreviewUrl" alt="Logo Preview" class="img-thumbnail" style="max-height:150px" />
+        </div>
+        <input type="file" class="form-control" (change)="onFileSelected($event, 'logo')" />
+      
+      </div>
+
+      <!-- Person Photo -->
+      <div class="col-md-4 mb-3">
+        <label>Person Photo</label>
+          <div *ngIf="personPhotoPreviewUrl" class="mt-2">
+          <img [src]="personPhotoPreviewUrl" alt="Person Preview" class="img-thumbnail" style="max-height:150px" />
+        </div>
+        <input type="file" class="form-control" (change)="onFileSelected($event, 'personPhoto')" />
+      
+      </div>
+
+      <!-- Video -->
+      <div class="col-md-4 mb-3">
+        <label>Video</label>
+         <div *ngIf="videoPreviewUrl" class="mt-2">
+          <video [src]="videoPreviewUrl" controls style="max-height:150px; width:100%"></video>
+        </div>
+        <input type="file" class="form-control" (change)="onFileSelected($event, 'video')" accept="video/*" />
+       
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary" [disabled]="formGroup.invalid">Save</button>
+    <button type="button" class="btn btn-primary " (click)="goBack()">go Back</button>
+  </form>
+</div>
+</div>
+
+

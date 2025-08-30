@@ -1,0 +1,79 @@
+<section id="about" class="about section-padding">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">
+                    About <span class="text-gradient">Mostafa</span>
+                </h2>
+
+                 <p class="lead-text">
+                   {{Settings.aboutMe}}
+                </p>
+                <div class="credentials">
+                    <div class="credential">
+                        <h4>Education</h4>
+                        <p>
+                            Bachelor of Applied Arts – Interior Design Engineering &
+                            Architecture<br />
+                            Expected Graduation: 2026 – 2027
+                        </p>
+                    </div>
+                    <div class="credential">
+                        <h4>Certifications</h4>
+                        <br />
+                        <p>BIM in interior design<br />
+                            Inventory and pricing
+                        </p>
+                    </div>
+               
+                </div>
+            </div>
+
+            <div class="about-image">
+                <div class="image-container">
+                    @if(Settings.personPhotoName)
+                    {
+                    <img   [src]="urlImages+Settings.personPhotoName" alt="Elena Rodriguez - Interior Designer" />
+                    }
+               
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-section">
+            <h3>Areas of Expertise</h3>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🏠</div>
+                    <h4>Residential Design</h4>
+                    <p>Luxury homes, apartments, and custom renovations</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🏢</div>
+                    <h4>Commercial Spaces</h4>
+                    <p>Offices, retail spaces, and corporate environments</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🏨</div>
+                    <h4>Hospitality Design</h4>
+                    <p>Hotels, restaurants, and entertainment venues</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌱</div>
+                    <h4>Sustainable Design</h4>
+                    <p>Eco-friendly materials and energy-efficient solutions</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📐</div>
+                    <h4>Space Planning</h4>
+                    <p>Optimal layouts and functional design solutions</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h4>Color Consultation</h4>
+                    <p>Expert color theory and palette development</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

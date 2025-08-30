@@ -1,0 +1,51 @@
+<section id="home" class="hero">
+  <div class="hero-background">
+ 
+    <div class="hero-bg-image">
+      @if(currentImage)
+      {
+      <img [src]="urlImages+currentImage" class="img-fluid hero-img" alt="Background" />
+
+      }@else {
+              <img src="assets/images/one.png" class="img-fluid hero-img" alt="Background" />
+        
+      }
+    </div>
+
+    <div class="hero-overlay">
+      <div class="hero-particles"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title display-1 fade-in">
+        Transforming Spaces<br />
+        <span class="text-gradient move-side">Into Dreams</span>
+      </h1>
+      <p class="hero-description body-large slide-up">
+        interior designer creating sophisticated, functional, and breathtakingly
+        beautiful spaces that reflect your unique style and personality.
+      </p>
+      <div class="hero-actions slide-up">
+        <a href="#portfolio" class="btn-primary">View Portfolio</a>
+        <a href="#contact" class="btn-secondary">Send Message</a>
+      </div>
+
+      <div class="hero-stats slide-up">
+        <div class="stat">
+          <div class="stat-number">{{ Settings.projectsCompleted }}+</div>
+          <span>Projects Completed</span>
+        </div>
+        <div class="stat">
+          <div class="stat-number">{{ Settings.yearsExperience }}+</div>
+          <span>Years Experience</span>
+        </div>
+        <div class="stat">
+          <div class="stat-number">{{ Settings.happyClients }}+</div>
+          <span>Happy Clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

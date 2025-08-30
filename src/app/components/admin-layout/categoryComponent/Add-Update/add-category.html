@@ -1,0 +1,36 @@
+<div class="my-special-component">
+<form [formGroup]="formGroup"  (ngSubmit)="onSubmit()"  >
+
+  
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Name</label>
+    <input type="text" class="form-control" formControlName="name" 
+    [class.is-valid]="_name?.valid && _name?.touched" 
+    [class.is-invalid]='_name?.invalid && _name?.touched'
+      >
+      @if(_name?.hasError('required') && _name?.touched)
+      {
+        <div class="text-danger">
+          Name is required
+        </div>
+      }
+      @if(_name?.hasError('minlength') && _name?.touched)
+      {
+        <div class="text-danger">
+          Name must be at least 2 characters long.
+        </div>
+      }
+      @if(_name?.hasError('maxlength') && _name?.touched)
+      {
+        <div class="text-danger">
+          Name cannot be more than 50 characters long.
+        </div>
+      } 
+  </div>
+
+  <button type="submit"  [disabled]="formGroup.invalid" class="btn btn-primary">Submit</button>
+  <button type="button"  (click)="goBack()" class="btn btn-primary">go Back</button>
+
+</form>
+
+</div>

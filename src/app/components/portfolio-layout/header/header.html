@@ -1,0 +1,46 @@
+ <header class="header glass-effect" [class.scrolled]="isScrolled">
+      <nav class="custom-navbar">
+        <div class="container">
+          <div class="nav-content">
+            <div class="logo">
+              @if(Settings.logoName)
+              {
+         <img
+                [src]="urlImages+Settings.logoName"
+                alt="Mostafa Mahmoud Logo"
+                class="logo-img"
+              />
+              }
+           
+              <div class="logo-texts">
+                <h2 class="logo-text">{{ displayedText }}</h2>
+                <span class="tagline">Interior Designer</span>
+              </div>
+            </div>
+
+            <div class="nav-menu" [class.active]="isMenuOpen">
+              <a href="#home" class="nav-link" (click)="closeMenu()">Home</a>
+              <a href="#portfolio" class="nav-link" (click)="closeMenu()"
+                >Portfolio</a
+              >
+              <a href="#about" class="nav-link" (click)="closeMenu()">About</a>
+              <a href="#services" class="nav-link" (click)="closeMenu()"
+                >Services</a
+              >
+              <a href="#contact" class="nav-link" (click)="closeMenu()"
+                >Contact</a
+              >
+              <button class="btn btn-primary" (click)="closeMenu()">
+                Get Quote
+              </button>
+            </div>
+
+            <button class="mobile-toggle" (click)="toggleMenu()">
+              <span [class.active]="isMenuOpen"></span>
+              <span [class.active]="isMenuOpen"></span>
+              <span [class.active]="isMenuOpen"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
